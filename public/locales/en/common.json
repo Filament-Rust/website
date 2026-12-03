@@ -1,1 +1,14 @@
-{"siteName":"Filament Rust","tagline":"An admin panel for Laravel Rust."}
+{
+  "siteName": "Filament Rust",
+  "tagline": "An admin panel for Laravel Rust.",
+  "nav": {
+    "docs": "Docs",
+    "plugins": "Plugins",
+    "github": "GitHub"
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "tr": "Türkçe"
+  }
+}

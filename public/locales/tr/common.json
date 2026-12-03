@@ -1,1 +1,14 @@
-{"siteName":"Filament Rust","tagline":"Laravel Rust için bir yönetim paneli."}
+{
+  "siteName": "Filament Rust",
+  "tagline": "Laravel Rust için bir yönetim paneli.",
+  "nav": {
+    "docs": "Dokümanlar",
+    "plugins": "Eklentiler",
+    "github": "GitHub"
+  },
+  "language": {
+    "label": "Dil",
+    "en": "English",
+    "tr": "Türkçe"
+  }
+}

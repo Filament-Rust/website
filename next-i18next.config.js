@@ -13,7 +13,7 @@ const config = {
   fallbackLng: 'en',
   // Keep this list equal to the files in public/locales/<lng>/. Pass the namespaces a page
   // needs to serverSideTranslations — without a list it loads EVERY file in localePath.
-  ns: ['common'],
+  ns: ['common', 'docs'],
   defaultNS: 'common',
   localePath: './public/locales',
   reloadOnPrerender: process.env.NODE_ENV === 'development',

@@ -26,6 +26,17 @@
   text-decoration: none;
 }
 
+.langs {
+  display: inline-flex;
+  gap: 8px;
+  margin-left: 16px;
+}
+
+.langs a[aria-current='true'] {
+  color: var(--ink);
+  font-weight: 700;
+}
+
 .hero {
   max-width: 760px;
   margin: 0 auto;

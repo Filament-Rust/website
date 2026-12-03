@@ -1,7 +1,10 @@
+import type { GetStaticProps } from 'next';
 import Head from 'next/head';
 import Link from 'next/link';
 
 import { SiteHeader } from '@/components/common/SiteHeader';
+
+import { pageTranslations } from '@/lib/page-translations';
 
 import styles from '@/styles/site.module.scss';
 
@@ -53,3 +56,7 @@ export default function Home() {
     </div>
   );
 }
+
+export const getStaticProps: GetStaticProps = async ({ locale }) => {
+  return { props: { ...(await pageTranslations(locale, ['common'])) } };
+};

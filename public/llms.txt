@@ -2,6 +2,8 @@
 
 Unofficial community port of Filament to Laravel Rust. Not affiliated with the Filament team.
 
-- Docs: /docs
-- Markdown: /docs.md
+- English docs: /docs
+- Turkish docs: /tr/docs
+- English markdown: /api/docs/en
+- Turkish markdown: /api/docs/tr
 - Plugins: /plugins
