@@ -40,8 +40,13 @@ Misafir 403 alır ve satır durur.
 Bu, `DELETE /admin/notes/{note}`, toplu silme ve silme eylemi için geçerlidir.
 
 `GET /admin/notes/{note}/comments` o notun yorumlarını eskiden yeniye listeler.
+`sort=body` metne göre sıralar. `direction=desc` bu sırayı ya da varsayılan kimlik sırasını ters çevirir.
+`sort=author` 422 döner çünkü yazar bir sıralama kolonu değildir. Gövde kolonu sıralanabilir olarak işaretlenir.
 Not listesiyle aynı `per_page` değerlerini kullanır. `search` yalnız o notun yorum metnini eşleştirir.
 Boş bir arama her yorumu döndürür. Yüzde işareti düz bir karakterdir.
+`GET /admin/notes/{note}/comments/export` `body` ve `author` kolonlarıyla `comments.csv` indirir.
+Aynı arama ve sıralamayı kullanır, sayfalamayı yok sayar ve kullanıcısı olmayan yorumun yazar hücresini boş bırakır.
+Gövdede virgül veya tırnak kaçırılır. `=` ile başlayan bir gövdenin başına işaret konur ki hesap tablosu onu formül sanmasın.
 `POST /admin/notes/{note}/comments` bir yorum ekler. Çağıran oturum açmış olmalıdır; değilse yanıt 401 olur.
 Gövde zorunludur ve en fazla 1000 karakter olabilir. Yorum o kullanıcıyı `userId` olarak saklar ve kullanıcının adını `author` olarak gösterir.
 Kullanıcısı olmayan bir yorumun yazarı boştur. Gövde düzenlenince yazar değişmez.

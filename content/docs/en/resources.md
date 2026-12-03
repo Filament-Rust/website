@@ -40,8 +40,13 @@ signed-in user. Deleting a note requires a signed-in user. A guest receives 403 
 This covers `DELETE /admin/notes/{note}`, a bulk delete, and the delete action.
 
 `GET /admin/notes/{note}/comments` lists the comments on that note, oldest first.
+`sort=body` orders them by text, and `direction=desc` reverses that order or the default id order.
+`sort=author` is 422 because the author is not a sort column. The body column is marked sortable.
 It uses the same `per_page` values as the notes list. `search` matches the comment text on that note only.
 A blank search returns every comment. A percent sign is a literal character.
+`GET /admin/notes/{note}/comments/export` downloads `comments.csv` with `body` and `author`.
+It keeps the same search and sort, ignores paging, and leaves the author cell empty when the comment has no user.
+A comma or quote in the body is escaped, and a body that starts with `=` is prefixed so a spreadsheet does not treat it as a formula.
 `POST /admin/notes/{note}/comments` adds one. The caller must be signed in, or the answer is 401.
 The body is required and at most 1000 characters. The comment stores that user as `userId` and shows the user's name as `author`.
 A comment with no user has a null author. Editing the body leaves the author unchanged.
