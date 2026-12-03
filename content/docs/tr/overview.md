@@ -19,7 +19,8 @@ döndürür; misafir için 401 döner. `POST /admin/logout` oturumu kapatır. No
 
 `GET /admin/search` notları başlığa veya bir yorumun metnine göre bulur. Bir not bir kez listelenir.
 Boş bir arama hiçbir şey döndürmez. En fazla
-beş sonuç gelir ve her birinin o nota giden bir bağlantısı vardır. Yüzde işareti düz bir karakterdir.
+beş sonuç gelir. Her birinin o nota giden bir bağlantısı ve sahibinin adı vardır.
+Kullanıcısı olmayan bir notun sahibi boştur. Yüzde işareti düz bir karakterdir.
 `mine=true` sonuçları oturum açmış kullanıcıyla sınırlar. Misafir bunu isterse 401 alır.
 
 Bu proje Filament ekibiyle bağlantılı değildir.

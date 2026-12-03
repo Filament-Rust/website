@@ -19,7 +19,8 @@ user, or 401 for a guest. `POST /admin/logout` ends the session. Deleting a note
 
 `GET /admin/search` finds notes by title or by the text of a comment. A note is listed once.
 A blank search returns nothing. At most five
-hits come back, each with a link to that note. A percent sign is a literal character.
+hits come back, each with a link to that note and the owner's name. A note with no user has a
+null owner. A percent sign is a literal character.
 `mine=true` limits the hits to the signed-in user. A guest who asks for that receives 401.
 
 This project is not affiliated with the Filament team.
