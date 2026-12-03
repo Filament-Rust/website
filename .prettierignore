@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+build/
+dist/
+coverage/
+playwright-report/
+test-results/
+public/
+yarn.lock
+package-lock.json
+next-env.d.ts
+*.min.js
+*.min.css

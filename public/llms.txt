@@ -1,0 +1,7 @@
+# Filament Rust
+
+Unofficial community port of Filament to Laravel Rust. Not affiliated with the Filament team.
+
+- Docs: /docs
+- Markdown: /docs.md
+- Plugins: /plugins

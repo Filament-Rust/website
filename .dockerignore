@@ -1,0 +1,10 @@
+.git
+node_modules
+.next
+coverage
+playwright-report
+test-results
+# Never bake env files into an image. NEXT_PUBLIC_* come from build args in Dockerfile.prod.
+.env*
+!.env.example
+.DS_Store

@@ -1,0 +1,47 @@
+# syntax=docker/dockerfile:1.7
+# Production image: `output: 'standalone'` (next.config.js), non-root, `node server.js` on 3000.
+# Build: docker build -f Dockerfile.prod --build-arg NEXT_PUBLIC_APP_ENV=production -t <image> .
+
+# ---------- deps ----------
+FROM node:24-bookworm-slim AS deps
+WORKDIR /app
+COPY package.json yarn.lock ./
+RUN --mount=type=cache,target=/usr/local/share/.cache/yarn,sharing=locked \
+    yarn install --frozen-lockfile --production=false
+
+# ---------- builder ----------
+FROM node:24-bookworm-slim AS builder
+WORKDIR /app
+ENV NEXT_TELEMETRY_DISABLED=1
+# NEXT_PUBLIC_* values are INLINED into the client bundle at build time. They must be build args, one
+# image per environment; setting them on the running container changes nothing. .dockerignore keeps every
+# .env* out of the context, so these args are the only source.
+# NEXT_PUBLIC_APP_ENV has no default on purpose: the guard below fails the build without it.
+ARG NEXT_PUBLIC_APP_ENV
+ARG NEXT_PUBLIC_APP_VERSION=unknown
+# ADAPT: only when the API base comes from env instead of the URL matrix (rule 09).
+ARG NEXT_PUBLIC_API_URL=
+ENV NEXT_PUBLIC_APP_ENV=${NEXT_PUBLIC_APP_ENV} \
+    NEXT_PUBLIC_APP_VERSION=${NEXT_PUBLIC_APP_VERSION} \
+    NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
+# ADAPT: the environments of the URL matrix (rule 09).
+RUN case "$NEXT_PUBLIC_APP_ENV" in \
+      development|staging|production) ;; \
+      *) echo "ERROR: --build-arg NEXT_PUBLIC_APP_ENV=development|staging|production is required (got '$NEXT_PUBLIC_APP_ENV')" >&2; exit 1 ;; \
+    esac
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+# `prebuild` (e.g. translations:sync) runs automatically before `build`.
+RUN yarn build
+
+# ---------- runner: standalone, non-root ----------
+FROM node:24-bookworm-slim AS runner
+WORKDIR /app
+ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0
+RUN groupadd -r nodejs && useradd -r -g nodejs nextjs
+COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
+COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+COPY --from=builder --chown=nextjs:nodejs /app/public ./public
+USER nextjs
+EXPOSE 3000
+CMD ["node", "server.js"]

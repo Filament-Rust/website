@@ -1,0 +1,46 @@
+{
+  "name": "web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "jest --ci",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "clsx": "^2",
+    "i18next": "^27.2.10",
+    "next": "16.5.0",
+    "next-i18next": "^16",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-i18next": "^18.0.3",
+    "sass": "^1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@testing-library/dom": "^10",
+    "@testing-library/jest-dom": "^6",
+    "@testing-library/react": "^16",
+    "@trivago/prettier-plugin-sort-imports": "^6.0.3",
+    "@types/jest": "^30",
+    "@types/jest-axe": "^3.5.9",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.0",
+    "eslint-config-prettier": "^10",
+    "jest": "^30",
+    "jest-axe": "^11.0.0",
+    "jest-environment-jsdom": "^30",
+    "msw": "^3.0.8",
+    "prettier": "^3",
+    "typescript": "~5.9"
+  },
+  "packageManager": "yarn@1.4.0"
+}
