@@ -3,5 +3,20 @@
   "search": "Dokümanlarda ara (Cmd+K)",
   "searchLabel": "Dokümanlarda ara",
   "markdown": "Markdown olarak kopyala",
-  "pages": "Sayfalar"
+  "pages": "Sayfalar",
+  "skip": "İçeriğe geç",
+  "breadcrumb": "Dokümanlar",
+  "onThisPage": "Bu sayfada",
+  "previous": "Önceki",
+  "next": "Sonraki",
+  "pager": "Komşu sayfalar",
+  "noResults": "Sonuç yok",
+  "openMenu": "Menü",
+  "closeSearch": "Kapat",
+  "copyCode": "Kodu kopyala",
+  "copied": "Kopyalandı",
+  "groups": {
+    "start": "Başlangıç",
+    "panel": "Panel"
+  }
 }

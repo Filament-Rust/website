@@ -1,0 +1,16 @@
+@mixin breakpoint-up($min) {
+  @media (min-width: #{$min}px) {
+    @content;
+  }
+}
+
+@mixin focus-ring {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+@mixin motion-safe {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}

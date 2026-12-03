@@ -1,25 +1,22 @@
 import type { GetStaticProps } from 'next';
 
-import { DocsArticle, articleProps } from '@/components/common/DocsArticle';
+import { DocsScreen, type DocsScreenProps } from '@/components/screens/docs/DocsScreen';
 
-import { docNames, readDoc } from '@/lib/docs';
+import { docCatalog, readDoc } from '@/lib/docs';
+import { docLocale } from '@/lib/docs-text';
 import { pageTranslations } from '@/lib/page-translations';
 
-interface DocsPageProps {
-  slug: string;
-  markdown: string;
-  pages: string[];
-  locale: 'en' | 'tr';
+export default function DocsIndex(props: DocsScreenProps) {
+  return <DocsScreen {...props} />;
 }
 
-export default function DocsIndex(props: DocsPageProps) {
-  return <DocsArticle {...props} />;
-}
-
-export const getStaticProps: GetStaticProps<DocsPageProps> = async ({ locale }) => {
+export const getStaticProps: GetStaticProps<DocsScreenProps> = async ({ locale }) => {
   return {
     props: {
-      ...articleProps(locale, 'overview', readDoc('overview', locale), docNames()),
+      slug: 'overview',
+      markdown: readDoc('overview', locale),
+      catalog: docCatalog(locale),
+      locale: docLocale(locale),
       ...(await pageTranslations(locale, ['common', 'docs'])),
     },
   };

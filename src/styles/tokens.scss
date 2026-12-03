@@ -10,4 +10,16 @@ $muted: #5c655f;
   --accent: #{$accent};
   --line: #{$line};
   --muted: #{$muted};
+  --color-bg: #{$paper};
+  --color-fg: #{$ink};
+  --color-fg-muted: #{$muted};
+  --color-border: #{$line};
+  --color-brand: #{$accent};
+  --color-surface: #ffffff;
+  --color-inline-bg: #e7f3ee;
+  --color-code-bg: #14201b;
+  --color-code-fg: #f4f7f5;
+  --color-overlay: rgb(23 33 27 / 45%);
+  --decor-glow: rgb(15 110 86 / 8%);
+  --shadow-popover: 0 16px 40px rgb(23 33 27 / 12%);
 }

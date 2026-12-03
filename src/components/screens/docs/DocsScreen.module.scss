@@ -1,0 +1,450 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.shell {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, var(--decor-glow), transparent 32rem), var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+.skip {
+  position: absolute;
+  left: $space-4;
+  top: $space-4;
+  transform: translateY(-160%);
+  z-index: 30;
+  padding: $space-3 $space-4;
+  border-radius: $radius-control;
+  background: var(--color-surface);
+  color: var(--color-fg);
+
+  &:focus {
+    transform: none;
+  }
+}
+
+.frame {
+  display: flex;
+  flex-direction: column;
+  gap: $space-6;
+  width: min(1180px, calc(100% - #{$space-6}));
+  margin: 0 auto;
+  padding: $space-5 0 $space-10;
+
+  @include breakpoint-up(960) {
+    display: grid;
+    grid-template-columns: $sidebar-width minmax(0, 1fr) $toc-width;
+    align-items: start;
+    gap: $space-8;
+  }
+}
+
+.sidebar {
+  display: none;
+  gap: $space-5;
+}
+
+.shell[data-menu='open'] .sidebar {
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  padding: $space-5 $space-4;
+  background: var(--color-bg);
+  overflow: auto;
+}
+
+.sidebarClose {
+  align-self: flex-start;
+  margin-bottom: $space-4;
+}
+
+.groupLabel {
+  margin: 0 0 $space-2;
+  color: var(--color-fg-muted);
+  font-size: $font-size-xs;
+  font-weight: $font-weight-bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.navList {
+  display: grid;
+  gap: $space-1;
+  margin: 0 0 $space-5;
+  padding: 0;
+  list-style: none;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  min-height: $control-height-md;
+  padding: 0 $space-3;
+  border-radius: $radius-control;
+  color: var(--color-fg);
+  text-decoration: none;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &[aria-current='page'] {
+    background: var(--color-inline-bg);
+    box-shadow: inset 3px 0 0 var(--color-brand);
+    font-weight: $font-weight-bold;
+  }
+}
+
+.article {
+  order: 1;
+  min-width: 0;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-3;
+  margin-bottom: $space-5;
+}
+
+.crumb {
+  flex: 1;
+  margin: 0;
+  color: var(--color-fg-muted);
+  font-size: $font-size-sm;
+}
+
+.prose {
+  max-width: $article-max;
+  font-family: var(--font-serif), Georgia, 'Iowan Old Style', serif;
+  font-size: $font-size-md;
+  line-height: 1.7;
+}
+
+.title {
+  margin: 0 0 $space-4;
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-semibold;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.lead {
+  margin: 0 0 $space-5;
+  color: var(--color-fg-muted);
+  font-size: $font-size-lg;
+  line-height: 1.6;
+}
+
+.heading {
+  margin: $space-8 0 $space-3;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.headingLink {
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--color-brand);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.paragraph {
+  margin: 0 0 $space-4;
+}
+
+.textLink {
+  color: var(--color-brand);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.inline {
+  padding: 0.1em 0.35em;
+  border-radius: $radius-sm;
+  background: var(--color-inline-bg);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.86em;
+}
+
+.list {
+  margin: 0 0 $space-4;
+  padding-left: $space-5;
+}
+
+.quote {
+  margin: 0 0 $space-5;
+  padding: $space-4 $space-4 $space-4 $space-5;
+  border-left: 3px solid var(--color-brand);
+  border-radius: 0 $radius-card $radius-card 0;
+  background: var(--color-surface);
+  color: var(--color-fg);
+}
+
+.fence {
+  position: relative;
+  margin: $space-5 0;
+  border-radius: $radius-card;
+  background: var(--color-code-bg);
+  color: var(--color-code-fg);
+  box-shadow: var(--shadow-popover);
+}
+
+.fenceCaption {
+  padding: $space-4 $space-4 0;
+  font-family: var(--font-sans), ui-sans-serif, sans-serif;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.fenceCopy {
+  position: absolute;
+  top: $space-2;
+  right: $space-2;
+}
+
+.fenceCode {
+  display: block;
+  margin: 0;
+  padding: $space-5 $space-4 $space-4;
+  overflow: auto;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: $font-size-sm;
+  line-height: 1.65;
+  white-space: pre;
+}
+
+.toc {
+  order: 2;
+}
+
+.tocDetails {
+  margin-bottom: $space-5;
+}
+
+.tocTitle {
+  margin: 0 0 $space-3;
+  color: var(--color-fg-muted);
+  font-size: $font-size-xs;
+  font-weight: $font-weight-bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+
+  &::marker {
+    content: '';
+  }
+}
+
+.tocList {
+  display: grid;
+  gap: $space-2;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tocLink {
+  color: var(--color-fg);
+  font-size: $font-size-sm;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--color-brand);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.pager {
+  display: grid;
+  gap: $space-3;
+  max-width: $article-max;
+  margin-top: $space-8;
+}
+
+.pagerLink {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: $control-height-md;
+  padding: $space-4;
+  border: 1px solid var(--color-border);
+  border-radius: $radius-card;
+  background: var(--color-surface);
+  color: var(--color-fg);
+  text-decoration: none;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.pagerLabel {
+  color: var(--color-fg-muted);
+  font-size: $font-size-xs;
+  font-weight: $font-weight-bold;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.source {
+  margin-top: $space-4;
+  font-size: $font-size-sm;
+}
+
+.dialog {
+  position: fixed;
+  top: 12vh;
+  left: 50%;
+  width: min(560px, calc(100vw - #{$space-6}));
+  max-height: 70vh;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--color-border);
+  border-radius: $radius-card;
+  background: var(--color-surface);
+  color: var(--color-fg);
+  box-shadow: var(--shadow-popover);
+  transform: translateX(-50%);
+
+  &::backdrop {
+    background: var(--color-overlay);
+  }
+}
+
+.dialogHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+  padding: $space-4 $space-4 0;
+}
+
+.dialogTitle {
+  margin: 0;
+  font-size: $font-size-lg;
+}
+
+.searchInput {
+  width: calc(100% - #{$space-8});
+  margin: $space-4;
+  min-height: $control-height-md;
+  padding: 0 $space-3;
+  border: 1px solid var(--color-border);
+  border-radius: $radius-control;
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font: inherit;
+  font-size: $font-size-md;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.results {
+  display: grid;
+  gap: $space-1;
+  margin: 0;
+  padding: 0 $space-3 $space-3;
+  list-style: none;
+}
+
+.resultLink {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: $control-height-md;
+  padding: $space-2 $space-3;
+  border-radius: $radius-control;
+  color: inherit;
+  text-decoration: none;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.resultMeta {
+  color: var(--color-fg-muted);
+  font-size: $font-size-xs;
+}
+
+.empty {
+  margin: 0;
+  padding: 0 $space-4 $space-4;
+  color: var(--color-fg-muted);
+}
+
+@include breakpoint-up(720) {
+  .pager {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .next {
+    grid-column: 2;
+    text-align: right;
+  }
+}
+
+@include breakpoint-up(960) {
+  .sidebar,
+  .shell[data-menu='open'] .sidebar {
+    display: block;
+    position: sticky;
+    inset: auto;
+    top: $space-4;
+    max-height: calc(100vh - #{$space-8});
+    padding: 0;
+    overflow: auto;
+    background: transparent;
+  }
+
+  .sidebarClose,
+  .menuButton {
+    display: none;
+  }
+
+  .article,
+  .toc {
+    order: 0;
+  }
+
+  .toc {
+    position: sticky;
+    top: $space-4;
+  }
+
+  .tocDetails {
+    margin: 0;
+  }
+
+  .tocTitle {
+    pointer-events: none;
+    cursor: default;
+  }
+}

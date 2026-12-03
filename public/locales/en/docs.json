@@ -3,5 +3,20 @@
   "search": "Search the docs (Cmd+K)",
   "searchLabel": "Search the docs",
   "markdown": "Copy as Markdown",
-  "pages": "Pages"
+  "pages": "Pages",
+  "skip": "Skip to content",
+  "breadcrumb": "Docs",
+  "onThisPage": "On this page",
+  "previous": "Previous",
+  "next": "Next",
+  "pager": "Adjacent pages",
+  "noResults": "No results",
+  "openMenu": "Menu",
+  "closeSearch": "Close",
+  "copyCode": "Copy code",
+  "copied": "Copied",
+  "groups": {
+    "start": "Getting started",
+    "panel": "Panel"
+  }
 }
