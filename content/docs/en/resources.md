@@ -31,6 +31,8 @@ too-long title is 422.
 confirmation and deletes nothing. An unknown action is 422.
 
 A signed-in user who creates or imports a note becomes its owner, stored as `userId`.
+The list and the note page also show that person's name as `owner`. A note with no user has a
+null owner. Changing the title or votes does not change the owner.
 A guest cannot create or import a note.
 Another signed-in user receives 403 when updating, deleting, bulk-deleting, or running the
 delete action on that note, and the row stays. A note with no owner can be changed by any

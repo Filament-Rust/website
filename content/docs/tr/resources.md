@@ -31,6 +31,8 @@ Aynı sayfa bir comments ilişkisi listeler. Sayısı infolist ile aynıdır ve 
 hiçbir satırı silmez. Bilinmeyen bir eylem 422 döner.
 
 Oturum açmış bir kullanıcı bir not oluşturur veya içe aktarırsa onun sahibi olur. Kimlik `userId` olarak saklanır.
+Liste ve not sayfası bu kişinin adını `owner` olarak da gösterir. Kullanıcısı olmayan bir notun sahibi boştur.
+Başlık veya oy değişince sahip değişmez.
 Misafir not oluşturamaz ve içe aktaramaz.
 Başka bir kullanıcı o notu günceller, siler, toplu siler veya silme eylemini çalıştırırsa 403 alır ve satır durur.
 Sahibi olmayan bir notu oturum açmış her kullanıcı değiştirebilir. Bir notu silmek için oturum açmış bir kullanıcı gerekir.
